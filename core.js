@@ -15,6 +15,8 @@
   var DEFAULT_PAUSE_MS = 5 * MINUTE_MS;
   var MAX_DURATION_MS = 24 * 60 * MINUTE_MS;
   var STORAGE_KEY = 'pomodoro.web.state.v1';
+  var DEFAULT_SCREEN_MODE = 'keep-awake';
+  var SCREEN_MODES = ['keep-awake', 'dim', 'allow-lock'];
 
   function isFiniteNumber(value) {
     return typeof value === 'number' && Number.isFinite(value);
@@ -31,6 +33,10 @@
       isValidDuration(durations.pause);
   }
 
+  function isValidScreenMode(mode) {
+    return typeof mode === 'string' && SCREEN_MODES.indexOf(mode) !== -1;
+  }
+
   function standardDurations() {
     return { focus: DEFAULT_FOCUS_MS, pause: DEFAULT_PAUSE_MS };
   }
@@ -38,6 +44,7 @@
   function cloneSnapshot(snapshot) {
     return {
       durations: { focus: snapshot.durations.focus, pause: snapshot.durations.pause },
+      screenMode: snapshot.screenMode,
       stage: snapshot.stage,
       status: snapshot.status,
       stageDuration: snapshot.stageDuration,
@@ -49,6 +56,7 @@
   function initialSnapshot() {
     return {
       durations: standardDurations(),
+      screenMode: DEFAULT_SCREEN_MODE,
       stage: 'focus',
       status: 'ready',
       stageDuration: DEFAULT_FOCUS_MS,
@@ -65,6 +73,7 @@
       a.stageDuration === b.stageDuration &&
       a.endDate === b.endDate &&
       a.pausedRemaining === b.pausedRemaining &&
+      a.screenMode === b.screenMode &&
       a.durations.focus === b.durations.focus &&
       a.durations.pause === b.durations.pause;
   }
@@ -254,10 +263,22 @@
     return { snapshot: next, applied: true };
   }
 
+  // Preferência de modo de tela salva junto às durações; valor desconhecido ou
+  // ausente em dados antigos cai em Manter acesa.
+  function setScreenMode(snapshot, mode) {
+    if (!isValidScreenMode(mode)) {
+      return { snapshot: snapshot, applied: false };
+    }
+    var next = cloneSnapshot(snapshot);
+    next.screenMode = mode;
+    return { snapshot: next, applied: true };
+  }
+
   function fallbackStoppedState(stage, durations) {
     if (stage === 'focus') {
       return {
         durations: { focus: durations.focus, pause: durations.pause },
+        screenMode: DEFAULT_SCREEN_MODE,
         stage: 'focus',
         status: 'ready',
         stageDuration: durations.focus,
@@ -267,6 +288,7 @@
     }
     return {
       durations: { focus: durations.focus, pause: durations.pause },
+      screenMode: DEFAULT_SCREEN_MODE,
       stage: 'pause',
       status: 'ended',
       stageDuration: durations.pause,
@@ -294,6 +316,7 @@
 
     var clean = {
       durations: safeDurations,
+      screenMode: isValidScreenMode(raw.screenMode) ? raw.screenMode : DEFAULT_SCREEN_MODE,
       stage: raw.stage,
       status: raw.status,
       stageDuration: raw.stageDuration,
@@ -321,7 +344,9 @@
 
     if (clean.status === 'running') {
       if (!isFiniteNumber(clean.endDate)) {
-        return fallbackStoppedState(clean.stage, safeDurations);
+        var stoppedRunning = fallbackStoppedState(clean.stage, safeDurations);
+        stoppedRunning.screenMode = clean.screenMode;
+        return stoppedRunning;
       }
       if (!isValidDuration(clean.stageDuration)) {
         clean.stageDuration = fallbackDuration;
@@ -332,7 +357,9 @@
 
     // paused
     if (!isFiniteNumber(clean.pausedRemaining) || clean.pausedRemaining <= 0) {
-      return fallbackStoppedState(clean.stage, safeDurations);
+      var stoppedPaused = fallbackStoppedState(clean.stage, safeDurations);
+      stoppedPaused.screenMode = clean.screenMode;
+      return stoppedPaused;
     }
     if (!isValidDuration(clean.stageDuration)) {
       clean.stageDuration = Math.max(clean.pausedRemaining, fallbackDuration);
@@ -481,6 +508,10 @@
         var now = resolveNow(atMs);
         var previous = snapshot;
         return applyResult(updateDurations(snapshot, focusMs, pauseMs, now), previous);
+      },
+      setScreenMode: function (mode) {
+        var previous = snapshot;
+        return applyResult(setScreenMode(snapshot, mode), previous);
       }
     };
   }
@@ -492,7 +523,9 @@
       maxDurationMs: MAX_DURATION_MS,
       minMinutes: MIN_MINUTES,
       maxMinutes: MAX_MINUTES,
-      storageKey: STORAGE_KEY
+      storageKey: STORAGE_KEY,
+      defaultScreenMode: DEFAULT_SCREEN_MODE,
+      screenModes: Object.freeze(SCREEN_MODES.slice())
     }),
     initialSnapshot: initialSnapshot,
     cloneSnapshot: cloneSnapshot,
@@ -509,6 +542,8 @@
     resume: resume,
     resetCurrentStage: resetCurrentStage,
     updateDurations: updateDurations,
+    setScreenMode: setScreenMode,
+    isValidScreenMode: isValidScreenMode,
     isAwaitingFocus: isAwaitingFocus,
     canResetCurrentStage: canResetCurrentStage,
     createMemoryStore: createMemoryStore,

@@ -3,7 +3,7 @@
 // Service Worker restrito ao escopo /pomodoro/web/. Todos os recursos são
 // locais e resolvidos relativos à pasta do próprio worker.
 var CACHE_PREFIX = 'pomodoro-web-';
-var CACHE_NAME = 'pomodoro-web-pr1-v3';
+var CACHE_NAME = 'pomodoro-web-pr2-v7';
 var SCOPE_URL = new URL('./', self.location.href);
 var INDEX_URL = new URL('./index.html', SCOPE_URL).href;
 

@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F5F0E6">
-  <meta name="description" content="Cronômetro Pomodoro provisório, com foco e pausa configuráveis e uso offline.">
+  <meta name="theme-color" content="#F6F4EF">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Cronômetro Pomodoro com ampulheta de vidro, temas automáticos, modos de tela e uso offline.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -26,38 +27,491 @@
         class="icon-button"
         data-testid="settingsButton"
         type="button"
-        aria-label="Ajustar durações"
+        aria-label="Configurações"
         aria-haspopup="dialog"
         aria-controls="settingsDialog"
       >
-        <svg class="gear-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
-          <path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
-          <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+        <svg class="gear-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M12 2.9v2.2M12 18.9v2.2M2.9 12h2.2M18.9 12h2.2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
         </svg>
       </button>
     </header>
 
     <section class="timer-area" aria-label="Cronômetro">
+      <div class="hourglass-stage">
+        <svg
+          id="hourglass"
+          class="hourglass"
+          data-testid="hourglass"
+          viewBox="0 0 240 340"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <clipPath id="GlassSilhouetteClip">
+              <path d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+            </clipPath>
+            <clipPath id="InnerChamberClip">
+              <path d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+            </clipPath>
+            <clipPath id="TopSandClip">
+              <path class="top-sand-clip" d=""></path>
+            </clipPath>
+            <clipPath id="BottomSandClip">
+              <path class="bottom-sand-clip" d=""></path>
+            </clipPath>
+            <clipPath id="FlipSandClip">
+              <path class="flip-sand-clip" d=""></path>
+            </clipPath>
+            <linearGradient id="SandSideGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+              <stop offset="0" class="sand-stop-dark"></stop>
+              <stop offset="0.14" class="sand-stop-mid"></stop>
+              <stop offset="0.34" class="sand-stop-light"></stop>
+              <stop offset="0.58" class="sand-stop-mid"></stop>
+              <stop offset="0.84" class="sand-stop-dark"></stop>
+              <stop offset="1" class="sand-stop-deep"></stop>
+            </linearGradient>
+            <linearGradient id="SandTopGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+              <stop offset="0" class="sand-stop-mid"></stop>
+              <stop offset="0.24" class="sand-stop-highlight"></stop>
+              <stop offset="0.5" class="sand-stop-light"></stop>
+              <stop offset="0.8" class="sand-stop-mid"></stop>
+              <stop offset="1" class="sand-stop-dark"></stop>
+            </linearGradient>
+            <linearGradient id="SandDepthGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="sand-fade-clear"></stop>
+              <stop offset="0.45" class="sand-fade-clear"></stop>
+              <stop offset="1" class="sand-fade-deep"></stop>
+            </linearGradient>
+            <linearGradient id="SandLightGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="sand-glow-strong"></stop>
+              <stop offset="0.4" class="sand-glow-soft"></stop>
+              <stop offset="0.8" class="sand-glow-clear"></stop>
+            </linearGradient>
+            <linearGradient id="CraterGrad" x1="0" y1="0" x2="1" y2="0.15">
+              <stop offset="0" class="sand-crater-deep"></stop>
+              <stop offset="0.45" class="sand-crater-mid"></stop>
+              <stop offset="0.72" class="sand-crater-clear"></stop>
+              <stop offset="1" class="sand-crater-lit"></stop>
+            </linearGradient>
+            <linearGradient id="MoundShadeGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" class="sand-fade-clear"></stop>
+              <stop offset="0.36" class="sand-fade-clear"></stop>
+              <stop offset="0.6" class="sand-fade-shade"></stop>
+              <stop offset="1" class="sand-fade-deep"></stop>
+            </linearGradient>
+            <linearGradient id="GlassBackGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+              <stop offset="0" class="g-back-edge"></stop>
+              <stop offset="0.28" class="g-back-clear"></stop>
+              <stop offset="0.72" class="g-back-clear"></stop>
+              <stop offset="1" class="g-back-edge"></stop>
+            </linearGradient>
+            <linearGradient id="WindowTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="g-win-strong"></stop>
+              <stop offset="0.55" class="g-win-mid"></stop>
+              <stop offset="1" class="g-win-soft"></stop>
+            </linearGradient>
+            <linearGradient id="WindowBottomGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" class="g-win-strong"></stop>
+              <stop offset="0.55" class="g-win-mid"></stop>
+              <stop offset="1" class="g-win-soft"></stop>
+            </linearGradient>
+            <linearGradient id="EdgeLightGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+              <stop offset="0" class="g-rim-strong"></stop>
+              <stop offset="0.3" class="g-rim-none"></stop>
+              <stop offset="0.7" class="g-rim-none"></stop>
+              <stop offset="1" class="g-rim-soft"></stop>
+            </linearGradient>
+            <linearGradient id="LipGrad" gradientUnits="userSpaceOnUse" x1="74" y1="0" x2="166" y2="0">
+              <stop offset="0" class="g-lip-none"></stop>
+              <stop offset="0.3" class="g-lip"></stop>
+              <stop offset="0.7" class="g-lip"></stop>
+              <stop offset="1" class="g-lip-none"></stop>
+            </linearGradient>
+            <linearGradient id="ShineGrad" gradientUnits="userSpaceOnUse" x1="74" y1="0" x2="166" y2="0">
+              <stop offset="0.06" class="g-shine-none"></stop>
+              <stop offset="0.34" class="g-shine"></stop>
+              <stop offset="0.6" class="g-shine-half"></stop>
+              <stop offset="0.94" class="g-shine-none"></stop>
+            </linearGradient>
+            <linearGradient id="TopFaceGrad" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="32">
+              <stop offset="0" class="g-face-far"></stop>
+              <stop offset="0.55" class="g-face-clear"></stop>
+              <stop offset="1" class="g-face-near"></stop>
+            </linearGradient>
+            <linearGradient id="BaseFaceGrad" gradientUnits="userSpaceOnUse" x1="0" y1="308" x2="0" y2="322">
+              <stop offset="0" class="g-face-clear"></stop>
+              <stop offset="0.6" class="g-face-clear"></stop>
+              <stop offset="1" class="g-face-near"></stop>
+            </linearGradient>
+            <radialGradient id="CastShadowGrad" >
+              <stop offset="0" class="shadow-cast-core"></stop>
+              <stop offset="0.55" class="shadow-cast-half"></stop>
+              <stop offset="1" class="shadow-cast-none"></stop>
+            </radialGradient>
+            <radialGradient id="ContactShadowGrad" >
+              <stop offset="0" class="shadow-contact-core"></stop>
+              <stop offset="0.6" class="shadow-contact-half"></stop>
+              <stop offset="1" class="shadow-contact-none"></stop>
+            </radialGradient>
+            <radialGradient id="FloorGrad" >
+              <stop offset="0" class="floor-core"></stop>
+              <stop offset="1" class="floor-none"></stop>
+            </radialGradient>
+            <pattern id="SandGrain" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle cx="1.4" cy="2.0" r="0.6" class="sand-grain-light"></circle>
+              <circle cx="5.6" cy="1.2" r="0.45" class="sand-grain-dark"></circle>
+              <circle cx="8.2" cy="4.6" r="0.52" class="sand-grain-light"></circle>
+              <circle cx="3.3" cy="5.6" r="0.56" class="sand-grain-dark"></circle>
+              <circle cx="6.6" cy="8.2" r="0.44" class="sand-grain-light"></circle>
+              <circle cx="1.2" cy="8.6" r="0.36" class="sand-grain-dark"></circle>
+            </pattern>
+          </defs>
+          <ellipse class="hourglass-floor" cx="126" cy="322" rx="104" ry="17" fill="url(#FloorGrad)"></ellipse>
+          <ellipse class="hourglass-shadow hourglass-shadow-soft" cx="143" cy="323.5" rx="74" ry="10" fill="url(#CastShadowGrad)"></ellipse>
+          <ellipse class="hourglass-shadow hourglass-shadow-contact" cx="122" cy="320.5" rx="48" ry="6" fill="url(#ContactShadowGrad)"></ellipse>
+          <g class="hourglass-art">
+            <path class="glass-body" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z" fill="url(#GlassBackGrad)"></path>
+            <path class="glass-lip-ghost" d="M 74 25 C 83 29.8 100 32 120 32 C 140 32 157 29.8 166 25" stroke="url(#LipGrad)"></path>
+            <path class="glass-lip-ghost" d="M 74 315 C 83 310.2 100 308 120 308 C 140 308 157 310.2 166 315" stroke="url(#LipGrad)"></path>
+            <g clip-path="url(#InnerChamberClip)">
+              <g class="rest-sand">
+                <path id="hourglassTopSand" data-testid="hourglassTopSand" class="sand sand-top" fill="url(#SandSideGrad)" d=""></path>
+                <path class="sand-depth sand-top-depth" fill="url(#SandDepthGrad)" d=""></path>
+                <g class="sand-wall-shade" clip-path="url(#TopSandClip)">
+                  <path class="sand-wall sand-wall-wide" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-soft" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-mid" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-fine" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-near" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                </g>
+                <path class="sand-face sand-top-face" fill="url(#SandTopGrad)" d=""></path>
+                <path class="sand-top-light" fill="url(#SandLightGrad)" d=""></path>
+                <path class="sand-top-crater" fill="url(#CraterGrad)" d=""></path>
+                <path class="sand-top-lip" d=""></path>
+                <path class="sand-grain sand-grain-top" fill="url(#SandGrain)" d=""></path>
+                <path id="hourglassBottomSand" data-testid="hourglassBottomSand" class="sand sand-bottom" fill="url(#SandSideGrad)" d=""></path>
+                <path class="sand-depth sand-bottom-depth" fill="url(#SandDepthGrad)" d=""></path>
+                <g class="sand-wall-shade" clip-path="url(#BottomSandClip)">
+                  <path class="sand-wall sand-wall-wide" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-soft" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-mid" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-fine" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-near" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                </g>
+                <path class="sand-face sand-bottom-face" fill="url(#SandLightGrad)" d=""></path>
+                <path class="sand-bottom-shade" fill="url(#MoundShadeGrad)" d=""></path>
+                <path class="sand-grain sand-grain-bottom" fill="url(#SandGrain)" d=""></path>
+                <line id="hourglassStream" data-testid="hourglassStream" class="sand-stream" x1="120" y1="166" x2="120" y2="300" hidden></line>
+              </g>
+              <g class="flip-sand" transform="rotate(180 120 170)">
+                <path class="flip-sand-body" fill="url(#SandSideGrad)" d=""></path>
+                <path class="flip-sand-depth" fill="url(#SandDepthGrad)" d=""></path>
+                <g class="sand-wall-shade" clip-path="url(#FlipSandClip)">
+                  <path class="sand-wall sand-wall-wide" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-soft" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-mid" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-fine" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                  <path class="sand-wall sand-wall-near" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+                </g>
+                <path class="flip-sand-light" fill="url(#SandLightGrad)" d=""></path>
+                <path class="flip-sand-shade" fill="url(#MoundShadeGrad)" d=""></path>
+                <path class="flip-sand-grain" fill="url(#SandGrain)" d=""></path>
+              </g>
+            </g>
+            <path class="glass-wall" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+            <path class="glass-inner-wall" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+          </g>
+          <g class="glass-light">
+            <g clip-path="url(#GlassSilhouetteClip)">
+              <path class="glass-edge glass-edge-wide" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+              <path class="glass-edge glass-edge-soft" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+              <path class="glass-edge glass-edge-mid" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+              <path class="glass-edge glass-edge-fine" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+              <path class="glass-edge glass-edge-near" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+              <path class="glass-shade" d="M 90 45 C 80 57 75.5 70 75.5 86 C 75.5 100 80 112 90 122"></path>
+              <path class="glass-shade" d="M 84 231 C 77 240 74.5 249 74.5 259 C 74.5 273 79 285 88 294"></path>
+              <path class="glass-rim-light" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z" stroke="url(#EdgeLightGrad)"></path>
+            </g>
+            <g class="glass-sheens">
+              <path class="glass-sheen glass-window" d="M 75 43 C 62 52 55.5 68 55.5 86 C 55.5 103 63 117 76 127 C 80 130 84 127 81 123 C 73 113 69 101 69 86 C 69 71 73.5 59 82 49 C 85 45 80 40 75 43 Z" fill="url(#WindowTopGrad)"></path>
+              <path class="glass-sheen glass-window" d="M 63 228 C 57 237 55 246 55 256 C 55 275 63 291 76 300 C 80 303 84 299 81 296 C 72 286 68.5 273 68.5 258 C 68.5 244 73 234 80 226 C 84 221 79 217 75 219 C 70 221 66 224 63 228 Z" fill="url(#WindowBottomGrad)"></path>
+              <path class="glass-sheen glass-sheen-second" d="M 175 52 C 183 62 185.5 74 184 90 C 183 99 180 108 174 115 C 171 118 169 116 171 113 C 176 103 178 93 178 82 C 178 71 176 62 172 56 C 169 51 172 49 175 52 Z" fill="url(#WindowTopGrad)"></path>
+              <path class="glass-sheen glass-sheen-second" d="M 184 236 C 187 252 185 271 176 287 C 172 293 167 298 162 301 C 158 303 157 300 160 297 C 172 285 178 268 178 250 C 178 241 179 233 181 232 C 183 231 184 233 184 236 Z" fill="url(#WindowBottomGrad)"></path>
+              <path class="glass-mullion" d="M 88 51 C 81.5 61 78.5 72 78.5 86 C 78.5 99 82 109 89 117"></path>
+              <path class="glass-mullion" d="M 85.5 234 C 80 242 78 250 78 259 C 78 271 81.5 281 88 289"></path>
+              <ellipse class="glass-spot" cx="72" cy="55" rx="2.6" ry="6" transform="rotate(38 72 55)"></ellipse>
+              <ellipse class="glass-spot" cx="67" cy="232" rx="2.2" ry="5" transform="rotate(35 67 232)"></ellipse>
+            </g>
+            <path class="glass-neck-shade" d="M 109.5 159 C 106.5 165 106.5 175 109.5 181 M 130.5 159 C 133.5 165 133.5 175 130.5 181"></path>
+            <path class="glass-neck-glint" d="M 111 158 C 108.6 163 108 168 108.6 172"></path>
+            <path class="glass-neck-glint" d="M 109.6 178 C 111 183 113.5 186 116 188"></path>
+            <path class="glass-neck-glint glass-neck-glint-soft" d="M 129.6 163 C 131.6 168 131.8 174 130 179"></path>
+            <path class="glass-neck-glint glass-neck-glint-soft" d="M 128 156 C 130.5 153 134 150 138 147"></path>
+            <circle class="glass-neck-spark" cx="111.2" cy="165" r="1.5"></circle>
+            <circle class="glass-neck-spark" cx="128.6" cy="182.5" r="1.2"></circle>
+            <circle class="glass-neck-spark" cx="129" cy="157.5" r="1.0"></circle>
+            <path class="glass-top-face" d="M 74 25 C 83 29.8 100 32 120 32 C 140 32 157 29.8 166 25 C 163 23.4 160 22.2 156 21 C 146 18.9 134 18.2 120 18.2 C 106 18.2 94 18.9 84 21 C 80 22.2 77 23.4 74 25 Z" fill="url(#TopFaceGrad)"></path>
+            <path class="glass-lip glass-top-lip" d="M 74 25 C 83 29.8 100 32 120 32 C 140 32 157 29.8 166 25" stroke="url(#LipGrad)"></path>
+            <path class="glass-shine glass-top-shine" d="M 80 29 C 91 32.3 105 33.8 120 33.8 C 135 33.8 149 32.3 160 29" stroke="url(#ShineGrad)"></path>
+            <path class="glass-lip glass-lip-under" d="M 86 35 C 96 37.3 108 38.2 120 38.2 C 132 38.2 144 37.3 154 35" stroke="url(#LipGrad)"></path>
+            <path class="glass-base-face" d="M 74 315 C 83 310.2 100 308 120 308 C 140 308 157 310.2 166 315 C 163 316.6 160 317.8 156 319 C 146 321.1 134 321.8 120 321.8 C 106 321.8 94 321.1 84 319 C 80 317.8 77 316.6 74 315 Z" fill="url(#BaseFaceGrad)"></path>
+            <path class="glass-lip glass-base-lip" d="M 74 315 C 83 310.2 100 308 120 308 C 140 308 157 310.2 166 315" stroke="url(#LipGrad)"></path>
+            <path class="glass-shine glass-base-shine" d="M 80 317 C 91 319.2 105 320.2 120 320.2 C 135 320.2 149 319.2 160 317" stroke="url(#ShineGrad)"></path>
+          </g>
+        </svg>
+      </div>
       <div id="timeLabel" class="time-label" data-testid="timeLabel" role="timer" aria-live="off">25:00</div>
       <p id="statusLabel" class="status-label" data-testid="statusLabel" aria-live="polite" aria-atomic="true">Pronto para começar</p>
       <p id="durationsSummary" class="durations-summary" data-testid="durationsSummary">Foco 25 min · Pausa 5 min</p>
+      <p id="screenModeNotice" class="screen-mode-notice" data-testid="screenModeNotice" role="status" aria-live="polite" hidden></p>
     </section>
 
     <section class="controls" aria-label="Controles do cronômetro">
       <p id="persistenceError" class="error persistence-error" data-testid="persistenceError" role="alert" hidden>Não foi possível salvar o estado local.</p>
-      <button id="primaryButton" class="primary-button" data-testid="primaryButton" type="button">Iniciar foco</button>
-      <button
-        id="resetButton"
-        class="secondary-button"
-        data-testid="resetButton"
-        type="button"
-        aria-label="Reiniciar etapa atual"
-        hidden
-      >Reiniciar</button>
+      <div class="controls-row">
+        <button id="primaryButton" class="primary-button" data-testid="primaryButton" type="button">Iniciar foco</button>
+        <button
+          id="resetButton"
+          class="secondary-button"
+          data-testid="resetButton"
+          type="button"
+          aria-label="Reiniciar etapa atual"
+          hidden
+        >Reiniciar</button>
+      </div>
       <p id="installHint" class="install-hint" data-testid="installHint">Instalar no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Funciona offline após o primeiro acesso.</p>
     </section>
   </main>
+
+  <div
+    id="dimOverlay"
+    class="dim-overlay"
+    data-testid="dimOverlay"
+    role="button"
+    tabindex="0"
+    aria-label="Tela escurecida. Toque ou pressione uma tecla para voltar."
+    hidden
+  >
+    <svg class="hourglass hourglass-dim" viewBox="0 0 240 340" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="dimGlassSilhouetteClip">
+          <path d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+        </clipPath>
+        <clipPath id="dimInnerChamberClip">
+          <path d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+        </clipPath>
+        <clipPath id="dimTopSandClip">
+          <path class="top-sand-clip" d=""></path>
+        </clipPath>
+        <clipPath id="dimBottomSandClip">
+          <path class="bottom-sand-clip" d=""></path>
+        </clipPath>
+        <clipPath id="dimFlipSandClip">
+          <path class="flip-sand-clip" d=""></path>
+        </clipPath>
+        <linearGradient id="dimSandSideGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+          <stop offset="0" class="sand-stop-dark"></stop>
+          <stop offset="0.14" class="sand-stop-mid"></stop>
+          <stop offset="0.34" class="sand-stop-light"></stop>
+          <stop offset="0.58" class="sand-stop-mid"></stop>
+          <stop offset="0.84" class="sand-stop-dark"></stop>
+          <stop offset="1" class="sand-stop-deep"></stop>
+        </linearGradient>
+        <linearGradient id="dimSandTopGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+          <stop offset="0" class="sand-stop-mid"></stop>
+          <stop offset="0.24" class="sand-stop-highlight"></stop>
+          <stop offset="0.5" class="sand-stop-light"></stop>
+          <stop offset="0.8" class="sand-stop-mid"></stop>
+          <stop offset="1" class="sand-stop-dark"></stop>
+        </linearGradient>
+        <linearGradient id="dimSandDepthGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="sand-fade-clear"></stop>
+          <stop offset="0.45" class="sand-fade-clear"></stop>
+          <stop offset="1" class="sand-fade-deep"></stop>
+        </linearGradient>
+        <linearGradient id="dimSandLightGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="sand-glow-strong"></stop>
+          <stop offset="0.4" class="sand-glow-soft"></stop>
+          <stop offset="0.8" class="sand-glow-clear"></stop>
+        </linearGradient>
+        <linearGradient id="dimCraterGrad" x1="0" y1="0" x2="1" y2="0.15">
+          <stop offset="0" class="sand-crater-deep"></stop>
+          <stop offset="0.45" class="sand-crater-mid"></stop>
+          <stop offset="0.72" class="sand-crater-clear"></stop>
+          <stop offset="1" class="sand-crater-lit"></stop>
+        </linearGradient>
+        <linearGradient id="dimMoundShadeGrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" class="sand-fade-clear"></stop>
+          <stop offset="0.36" class="sand-fade-clear"></stop>
+          <stop offset="0.6" class="sand-fade-shade"></stop>
+          <stop offset="1" class="sand-fade-deep"></stop>
+        </linearGradient>
+        <linearGradient id="dimGlassBackGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+          <stop offset="0" class="g-back-edge"></stop>
+          <stop offset="0.28" class="g-back-clear"></stop>
+          <stop offset="0.72" class="g-back-clear"></stop>
+          <stop offset="1" class="g-back-edge"></stop>
+        </linearGradient>
+        <linearGradient id="dimWindowTopGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="g-win-strong"></stop>
+          <stop offset="0.55" class="g-win-mid"></stop>
+          <stop offset="1" class="g-win-soft"></stop>
+        </linearGradient>
+        <linearGradient id="dimWindowBottomGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" class="g-win-strong"></stop>
+          <stop offset="0.55" class="g-win-mid"></stop>
+          <stop offset="1" class="g-win-soft"></stop>
+        </linearGradient>
+        <linearGradient id="dimEdgeLightGrad" gradientUnits="userSpaceOnUse" x1="48" y1="0" x2="192" y2="0">
+          <stop offset="0" class="g-rim-strong"></stop>
+          <stop offset="0.3" class="g-rim-none"></stop>
+          <stop offset="0.7" class="g-rim-none"></stop>
+          <stop offset="1" class="g-rim-soft"></stop>
+        </linearGradient>
+        <linearGradient id="dimLipGrad" gradientUnits="userSpaceOnUse" x1="74" y1="0" x2="166" y2="0">
+          <stop offset="0" class="g-lip-none"></stop>
+          <stop offset="0.3" class="g-lip"></stop>
+          <stop offset="0.7" class="g-lip"></stop>
+          <stop offset="1" class="g-lip-none"></stop>
+        </linearGradient>
+        <linearGradient id="dimShineGrad" gradientUnits="userSpaceOnUse" x1="74" y1="0" x2="166" y2="0">
+          <stop offset="0.06" class="g-shine-none"></stop>
+          <stop offset="0.34" class="g-shine"></stop>
+          <stop offset="0.6" class="g-shine-half"></stop>
+          <stop offset="0.94" class="g-shine-none"></stop>
+        </linearGradient>
+        <linearGradient id="dimTopFaceGrad" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="32">
+          <stop offset="0" class="g-face-far"></stop>
+          <stop offset="0.55" class="g-face-clear"></stop>
+          <stop offset="1" class="g-face-near"></stop>
+        </linearGradient>
+        <linearGradient id="dimBaseFaceGrad" gradientUnits="userSpaceOnUse" x1="0" y1="308" x2="0" y2="322">
+          <stop offset="0" class="g-face-clear"></stop>
+          <stop offset="0.6" class="g-face-clear"></stop>
+          <stop offset="1" class="g-face-near"></stop>
+        </linearGradient>
+        <radialGradient id="dimCastShadowGrad" >
+          <stop offset="0" class="shadow-cast-core"></stop>
+          <stop offset="0.55" class="shadow-cast-half"></stop>
+          <stop offset="1" class="shadow-cast-none"></stop>
+        </radialGradient>
+        <radialGradient id="dimContactShadowGrad" >
+          <stop offset="0" class="shadow-contact-core"></stop>
+          <stop offset="0.6" class="shadow-contact-half"></stop>
+          <stop offset="1" class="shadow-contact-none"></stop>
+        </radialGradient>
+        <radialGradient id="dimFloorGrad" >
+          <stop offset="0" class="floor-core"></stop>
+          <stop offset="1" class="floor-none"></stop>
+        </radialGradient>
+        <pattern id="dimSandGrain" width="10" height="10" patternUnits="userSpaceOnUse">
+          <circle cx="1.4" cy="2.0" r="0.6" class="sand-grain-light"></circle>
+          <circle cx="5.6" cy="1.2" r="0.45" class="sand-grain-dark"></circle>
+          <circle cx="8.2" cy="4.6" r="0.52" class="sand-grain-light"></circle>
+          <circle cx="3.3" cy="5.6" r="0.56" class="sand-grain-dark"></circle>
+          <circle cx="6.6" cy="8.2" r="0.44" class="sand-grain-light"></circle>
+          <circle cx="1.2" cy="8.6" r="0.36" class="sand-grain-dark"></circle>
+        </pattern>
+      </defs>
+      <ellipse class="hourglass-floor" cx="126" cy="322" rx="104" ry="17" fill="url(#dimFloorGrad)"></ellipse>
+      <ellipse class="hourglass-shadow hourglass-shadow-soft" cx="143" cy="323.5" rx="74" ry="10" fill="url(#dimCastShadowGrad)"></ellipse>
+      <ellipse class="hourglass-shadow hourglass-shadow-contact" cx="122" cy="320.5" rx="48" ry="6" fill="url(#dimContactShadowGrad)"></ellipse>
+      <g class="hourglass-art">
+        <path class="glass-body" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z" fill="url(#dimGlassBackGrad)"></path>
+        <path class="glass-lip-ghost" d="M 74 25 C 83 29.8 100 32 120 32 C 140 32 157 29.8 166 25" stroke="url(#dimLipGrad)"></path>
+        <path class="glass-lip-ghost" d="M 74 315 C 83 310.2 100 308 120 308 C 140 308 157 310.2 166 315" stroke="url(#dimLipGrad)"></path>
+        <g clip-path="url(#dimInnerChamberClip)">
+          <g class="rest-sand">
+            <path class="sand sand-top" fill="url(#dimSandSideGrad)" d=""></path>
+            <path class="sand-depth sand-top-depth" fill="url(#dimSandDepthGrad)" d=""></path>
+            <g class="sand-wall-shade" clip-path="url(#dimTopSandClip)">
+              <path class="sand-wall sand-wall-wide" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-soft" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-mid" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-fine" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-near" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+            </g>
+            <path class="sand-face sand-top-face" fill="url(#dimSandTopGrad)" d=""></path>
+            <path class="sand-top-light" fill="url(#dimSandLightGrad)" d=""></path>
+            <path class="sand-top-crater" fill="url(#dimCraterGrad)" d=""></path>
+            <path class="sand-top-lip" d=""></path>
+            <path class="sand-grain sand-grain-top" fill="url(#dimSandGrain)" d=""></path>
+            <path class="sand sand-bottom" fill="url(#dimSandSideGrad)" d=""></path>
+            <path class="sand-depth sand-bottom-depth" fill="url(#dimSandDepthGrad)" d=""></path>
+            <g class="sand-wall-shade" clip-path="url(#dimBottomSandClip)">
+              <path class="sand-wall sand-wall-wide" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-soft" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-mid" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-fine" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-near" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+            </g>
+            <path class="sand-face sand-bottom-face" fill="url(#dimSandLightGrad)" d=""></path>
+            <path class="sand-bottom-shade" fill="url(#dimMoundShadeGrad)" d=""></path>
+            <path class="sand-grain sand-grain-bottom" fill="url(#dimSandGrain)" d=""></path>
+            <line class="sand-stream" x1="120" y1="166" x2="120" y2="300" hidden></line>
+          </g>
+          <g class="flip-sand" transform="rotate(180 120 170)">
+            <path class="flip-sand-body" fill="url(#dimSandSideGrad)" d=""></path>
+            <path class="flip-sand-depth" fill="url(#dimSandDepthGrad)" d=""></path>
+            <g class="sand-wall-shade" clip-path="url(#dimFlipSandClip)">
+              <path class="sand-wall sand-wall-wide" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-soft" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-mid" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-fine" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+              <path class="sand-wall sand-wall-near" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+            </g>
+            <path class="flip-sand-light" fill="url(#dimSandLightGrad)" d=""></path>
+            <path class="flip-sand-shade" fill="url(#dimMoundShadeGrad)" d=""></path>
+            <path class="flip-sand-grain" fill="url(#dimSandGrain)" d=""></path>
+          </g>
+        </g>
+        <path class="glass-wall" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+        <path class="glass-inner-wall" d="M 80.5 25.3 C 90 22.1 103 21.5 120 21.5 C 137 21.5 150 22.1 159.5 25.3 C 177 31.2 188.5 54 188.5 84 C 188.5 110 169 125 150 141 C 138 151 125 158 125 170 C 125 182 138 189 150 199 C 169 215 188.5 230 188.5 256 C 188.5 286 177 308.8 159.5 314.7 C 150 317.9 137 318.5 120 318.5 C 103 318.5 90 317.9 80.5 314.7 C 63 308.8 51.5 286 51.5 256 C 51.5 230 71 215 90 199 C 102 189 115 182 115 170 C 115 158 102 151 90 141 C 71 125 51.5 110 51.5 84 C 51.5 54 63 31.2 80.5 25.3 Z"></path>
+      </g>
+      <g class="glass-light">
+        <g clip-path="url(#dimGlassSilhouetteClip)">
+          <path class="glass-edge glass-edge-wide" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+          <path class="glass-edge glass-edge-soft" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+          <path class="glass-edge glass-edge-mid" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+          <path class="glass-edge glass-edge-fine" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+          <path class="glass-edge glass-edge-near" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z"></path>
+          <path class="glass-shade" d="M 90 45 C 80 57 75.5 70 75.5 86 C 75.5 100 80 112 90 122"></path>
+          <path class="glass-shade" d="M 84 231 C 77 240 74.5 249 74.5 259 C 74.5 273 79 285 88 294"></path>
+          <path class="glass-rim-light" d="M 79 22 C 89 18.6 102 18 120 18 C 138 18 151 18.6 161 22 C 180 28.5 192 52 192 84 C 192 112 172 128 153 143 C 142 152 134 158 134 170 C 134 182 142 188 153 197 C 172 212 192 228 192 256 C 192 288 180 311.5 161 318 C 151 321.4 138 322 120 322 C 102 322 89 321.4 79 318 C 60 311.5 48 288 48 256 C 48 228 68 212 87 197 C 98 188 106 182 106 170 C 106 158 98 152 87 143 C 68 128 48 112 48 84 C 48 52 60 28.5 79 22 Z" stroke="url(#dimEdgeLightGrad)"></path>
+        </g>
+        <g class="glass-sheens">
+          <path class="glass-sheen glass-window" d="M 75 43 C 62 52 55.5 68 55.5 86 C 55.5 103 63 117 76 127 C 80 130 84 127 81 123 C 73 113 69 101 69 86 C 69 71 73.5 59 82 49 C 85 45 80 40 75 43 Z" fill="url(#dimWindowTopGrad)"></path>
+          <path class="glass-sheen glass-window" d="M 63 228 C 57 237 55 246 55 256 C 55 275 63 291 76 300 C 80 303 84 299 81 296 C 72 286 68.5 273 68.5 258 C 68.5 244 73 234 80 226 C 84 221 79 217 75 219 C 70 221 66 224 63 228 Z" fill="url(#dimWindowBottomGrad)"></path>
+          <path class="glass-sheen glass-sheen-second" d="M 175 52 C 183 62 185.5 74 184 90 C 183 99 180 108 174 115 C 171 118 169 116 171 113 C 176 103 178 93 178 82 C 178 71 176 62 172 56 C 169 51 172 49 175 52 Z" fill="url(#dimWindowTopGrad)"></path>
+          <path class="glass-sheen glass-sheen-second" d="M 184 236 C 187 252 185 271 176 287 C 172 293 167 298 162 301 C 158 303 157 300 160 297 C 172 285 178 268 178 250 C 178 241 179 233 181 232 C 183 231 184 233 184 236 Z" fill="url(#dimWindowBottomGrad)"></path>
+          <path class="glass-mullion" d="M 88 51 C 81.5 61 78.5 72 78.5 86 C 78.5 99 82 109 89 117"></path>
+          <path class="glass-mullion" d="M 85.5 234 C 80 242 78 250 78 259 C 78 271 81.5 281 88 289"></path>
+          <ellipse class="glass-spot" cx="72" cy="55" rx="2.6" ry="6" transform="rotate(38 72 55)"></ellipse>
+          <ellipse class="glass-spot" cx="67" cy="232" rx="2.2" ry="5" transform="rotate(35 67 232)"></ellipse>
+        </g>
+        <path class="glass-neck-shade" d="M 109.5 159 C 106.5 165 106.5 175 109.5 181 M 130.5 159 C 133.5 165 133.5 175 130.5 181"></path>
+        <path class="glass-neck-glint" d="M 111 158 C 108.6 163 108 168 108.6 172"></path>
+        <path class="glass-neck-glint" d="M 109.6 178 C 111 183 113.5 186 116 188"></path>
+        <path class="glass-neck-glint glass-neck-glint-soft" d="M 129.6 163 C 131.6 168 131.8 174 130 179"></path>
+        <path class="glass-neck-glint glass-neck-glint-soft" d="M 128 156 C 130.5 153 134 150 138 147"></path>
+        <circle class="glass-neck-spark" cx="111.2" cy="165" r="1.5"></circle>
+        <circle class="glass-neck-spark" cx="128.6" cy="182.5" r="1.2"></circle>
+        <circle class="glass-neck-spark" cx="129" cy="157.5" r="1.0"></circle>
+        <path class="glass-top-face" d="M 74 25 C 83 29.8 100 32 120 32 C 140 32 157 29.8 166 25 C 163 23.4 160 22.2 156 21 C 146 18.9 134 18.2 120 18.2 C 106 18.2 94 18.9 84 21 C 80 22.2 77 23.4 74 25 Z" fill="url(#dimTopFaceGrad)"></path>
+        <path class="glass-lip glass-top-lip" d="M 74 25 C 83 29.8 100 32 120 32 C 140 32 157 29.8 166 25" stroke="url(#dimLipGrad)"></path>
+        <path class="glass-shine glass-top-shine" d="M 80 29 C 91 32.3 105 33.8 120 33.8 C 135 33.8 149 32.3 160 29" stroke="url(#dimShineGrad)"></path>
+        <path class="glass-lip glass-lip-under" d="M 86 35 C 96 37.3 108 38.2 120 38.2 C 132 38.2 144 37.3 154 35" stroke="url(#dimLipGrad)"></path>
+        <path class="glass-base-face" d="M 74 315 C 83 310.2 100 308 120 308 C 140 308 157 310.2 166 315 C 163 316.6 160 317.8 156 319 C 146 321.1 134 321.8 120 321.8 C 106 321.8 94 321.1 84 319 C 80 317.8 77 316.6 74 315 Z" fill="url(#dimBaseFaceGrad)"></path>
+        <path class="glass-lip glass-base-lip" d="M 74 315 C 83 310.2 100 308 120 308 C 140 308 157 310.2 166 315" stroke="url(#dimLipGrad)"></path>
+        <path class="glass-shine glass-base-shine" d="M 80 317 C 91 319.2 105 320.2 120 320.2 C 135 320.2 149 319.2 160 317" stroke="url(#dimShineGrad)"></path>
+      </g>
+    </svg>
+    <span id="dimTimeLabel" class="dim-time">25:00</span>
+    <span class="dim-hint" aria-hidden="true">Toque para voltar</span>
+  </div>
 
   <dialog
     id="settingsDialog"
@@ -70,49 +524,103 @@
     <div class="dialog-content">
       <div class="dialog-header">
         <button id="closeSettingsButton" class="text-button" data-testid="closeSettingsButton" type="button">Fechar</button>
-        <h2 id="settingsTitle" class="dialog-title">Durações</h2>
+        <h2 id="settingsTitle" class="dialog-title">Configurações</h2>
         <span class="dialog-header-spacer" aria-hidden="true"></span>
       </div>
 
       <form id="settingsForm" class="settings-form" novalidate>
         <p id="settingsIntro" class="settings-intro">Ajuste foco e pausa separadamente. As mudanças valem para a próxima etapa iniciada; uma etapa em andamento não é alterada.</p>
 
-        <div class="field">
-          <label class="field-label" for="focusMinutesField">Foco (minutos)</label>
-          <input
-            id="focusMinutesField"
-            class="minutes-input"
-            data-testid="focusMinutesField"
-            name="focusMinutes"
-            type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            autocomplete="off"
-            enterkeyhint="done"
-            aria-describedby="settingsHelp settingsMessage"
-          >
-        </div>
+        <fieldset class="form-section durations-section">
+          <legend class="section-title">Durações</legend>
+          <div class="duration-fields">
+            <div class="field">
+              <label class="field-label" for="focusMinutesField">Foco (minutos)</label>
+              <input
+                id="focusMinutesField"
+                class="minutes-input"
+                data-testid="focusMinutesField"
+                name="focusMinutes"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="off"
+                enterkeyhint="next"
+                aria-describedby="settingsHelp settingsMessage"
+              >
+            </div>
 
-        <div class="field">
-          <label class="field-label" for="pauseMinutesField">Pausa (minutos)</label>
-          <input
-            id="pauseMinutesField"
-            class="minutes-input"
-            data-testid="pauseMinutesField"
-            name="pauseMinutes"
-            type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            autocomplete="off"
-            enterkeyhint="done"
-            aria-describedby="settingsHelp settingsMessage"
-          >
-        </div>
+            <div class="field">
+              <label class="field-label" for="pauseMinutesField">Pausa (minutos)</label>
+              <input
+                id="pauseMinutesField"
+                class="minutes-input"
+                data-testid="pauseMinutesField"
+                name="pauseMinutes"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="off"
+                enterkeyhint="done"
+                aria-describedby="settingsHelp settingsMessage"
+              >
+            </div>
+          </div>
+          <p id="settingsHelp" class="settings-help">Use minutos inteiros entre 1 e 180.</p>
+        </fieldset>
 
-        <p id="settingsHelp" class="settings-help">Use minutos inteiros entre 1 e 180.</p>
+        <fieldset class="form-section screen-mode-section">
+          <legend class="section-title" id="screenModeLegend">Modo de tela</legend>
+          <div class="screen-mode-options">
+            <label class="screen-mode-option">
+              <input
+                id="screenModeKeepAwake"
+                class="screen-mode-radio"
+                data-testid="screenModeKeepAwake"
+                type="radio"
+                name="screenMode"
+                value="keep-awake"
+                checked
+              >
+              <span class="screen-mode-copy">
+                <span class="screen-mode-title">Manter acesa</span>
+                <span class="screen-mode-desc">Evita o bloqueio durante a contagem quando permitido.</span>
+              </span>
+            </label>
+            <label class="screen-mode-option">
+              <input
+                id="screenModeDim"
+                class="screen-mode-radio"
+                data-testid="screenModeDim"
+                type="radio"
+                name="screenMode"
+                value="dim"
+              >
+              <span class="screen-mode-copy">
+                <span class="screen-mode-title">Escurecer com tempo visível</span>
+                <span class="screen-mode-desc">Reduz o brilho da tela do app; toque para voltar.</span>
+              </span>
+            </label>
+            <label class="screen-mode-option">
+              <input
+                id="screenModeAllowLock"
+                class="screen-mode-radio"
+                data-testid="screenModeAllowLock"
+                type="radio"
+                name="screenMode"
+                value="allow-lock"
+              >
+              <span class="screen-mode-copy">
+                <span class="screen-mode-title">Permitir bloqueio</span>
+                <span class="screen-mode-desc">Usa o bloqueio do iPhone e recupera o tempo ao voltar.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
         <p id="settingsMessage" class="error settings-message" data-testid="settingsMessage" role="alert" hidden></p>
 
-        <button id="saveDurationsButton" class="primary-button dialog-primary" data-testid="saveDurationsButton" type="submit">Salvar durações</button>
+        <button id="saveDurationsButton" class="primary-button dialog-primary" data-testid="saveDurationsButton" type="submit">Salvar ajustes</button>
       </form>
     </div>
   </dialog>
