@@ -463,6 +463,12 @@
       deactivateDim({ restoreFocus: false });
       return;
     }
+    // Com Configurações abertas a tela não escurece e os 10 s não correm,
+    // inclusive quando o app volta a ficar visível.
+    if (settingsDialog.open) {
+      lastInteractionAt = now;
+      return;
+    }
     if (!dimActive && now - lastInteractionAt >= DIM_IDLE_MS) {
       activateDim();
     }
@@ -585,6 +591,8 @@
   }
 
   function closeSettings() {
+    // Os 10 s do Escurecer recomeçam ao fechar.
+    lastInteractionAt = Date.now();
     if (typeof settingsDialog.close === 'function' && settingsDialog.open) {
       settingsDialog.close();
       restoreSettingsFocus();
