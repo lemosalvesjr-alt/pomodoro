@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F0E6">
+  <meta name="description" content="Cronômetro Pomodoro provisório, com foco e pausa configuráveis e uso offline.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pomodoro">
+  <title>Pomodoro</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./core.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app" data-stage="focus" data-status="ready">
+    <header class="topbar">
+      <h1 id="stageLabel" class="stage-label" data-testid="stageLabel">Foco</h1>
+      <button
+        id="settingsButton"
+        class="icon-button"
+        data-testid="settingsButton"
+        type="button"
+        aria-label="Ajustar durações"
+        aria-haspopup="dialog"
+        aria-controls="settingsDialog"
+      >
+        <svg class="gear-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+          <path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <section class="timer-area" aria-label="Cronômetro">
+      <div id="timeLabel" class="time-label" data-testid="timeLabel" role="timer" aria-live="off">25:00</div>
+      <p id="statusLabel" class="status-label" data-testid="statusLabel" aria-live="polite" aria-atomic="true">Pronto para começar</p>
+      <p id="durationsSummary" class="durations-summary" data-testid="durationsSummary">Foco 25 min · Pausa 5 min</p>
+    </section>
+
+    <section class="controls" aria-label="Controles do cronômetro">
+      <p id="persistenceError" class="error persistence-error" data-testid="persistenceError" role="alert" hidden>Não foi possível salvar o estado local.</p>
+      <button id="primaryButton" class="primary-button" data-testid="primaryButton" type="button">Iniciar foco</button>
+      <button
+        id="resetButton"
+        class="secondary-button"
+        data-testid="resetButton"
+        type="button"
+        aria-label="Reiniciar etapa atual"
+        hidden
+      >Reiniciar</button>
+      <p id="installHint" class="install-hint" data-testid="installHint">Instalar no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início. Funciona offline após o primeiro acesso.</p>
+    </section>
+  </main>
+
+  <dialog
+    id="settingsDialog"
+    class="settings-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settingsTitle"
+    aria-describedby="settingsIntro"
+  >
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <button id="closeSettingsButton" class="text-button" data-testid="closeSettingsButton" type="button">Fechar</button>
+        <h2 id="settingsTitle" class="dialog-title">Durações</h2>
+        <span class="dialog-header-spacer" aria-hidden="true"></span>
+      </div>
+
+      <form id="settingsForm" class="settings-form" novalidate>
+        <p id="settingsIntro" class="settings-intro">Ajuste foco e pausa separadamente. As mudanças valem para a próxima etapa iniciada; uma etapa em andamento não é alterada.</p>
+
+        <div class="field">
+          <label class="field-label" for="focusMinutesField">Foco (minutos)</label>
+          <input
+            id="focusMinutesField"
+            class="minutes-input"
+            data-testid="focusMinutesField"
+            name="focusMinutes"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="off"
+            enterkeyhint="done"
+            aria-describedby="settingsHelp settingsMessage"
+          >
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="pauseMinutesField">Pausa (minutos)</label>
+          <input
+            id="pauseMinutesField"
+            class="minutes-input"
+            data-testid="pauseMinutesField"
+            name="pauseMinutes"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="off"
+            enterkeyhint="done"
+            aria-describedby="settingsHelp settingsMessage"
+          >
+        </div>
+
+        <p id="settingsHelp" class="settings-help">Use minutos inteiros entre 1 e 180.</p>
+        <p id="settingsMessage" class="error settings-message" data-testid="settingsMessage" role="alert" hidden></p>
+
+        <button id="saveDurationsButton" class="primary-button dialog-primary" data-testid="saveDurationsButton" type="submit">Salvar durações</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
